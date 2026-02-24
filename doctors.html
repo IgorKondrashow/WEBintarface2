@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши врачи - МедЦентр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>МедЦентр</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="doctors.html" class="active">Врачи</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="login.html">Вход</a></li>
+                <li><a href="register.html">Регистрация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Наши специалисты</h1>
+            <p>Выберите врача и запишитесь на прием</p>
+        </section>
+
+        <!-- Блок поиска и фильтрации -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="doctorSearch" placeholder="Поиск по имени врача или процедуре... (например: кардиолог, УЗИ, Иванов)">
+                    <button id="searchButton" class="search-btn">🔍 Найти</button>
+                </div>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="specialtyFilter">Специальность:</label>
+                        <select id="specialtyFilter">
+                            <option value="all">Все специальности</option>
+                            <option value="Терапевт">Терапевт</option>
+                            <option value="Кардиолог">Кардиолог</option>
+                            <option value="Невролог">Невролог</option>
+                            <option value="Гинеколог">Гинеколог</option>
+                            <option value="Хирург">Хирург</option>
+                            <option value="Дерматолог">Дерматолог</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="priceFilter">Цена приема:</label>
+                        <select id="priceFilter">
+                            <option value="all">Любая цена</option>
+                            <option value="low">До 2500 ₽</option>
+                            <option value="medium">2500 - 2800 ₽</option>
+                            <option value="high">От 2800 ₽</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="experienceFilter">Опыт:</label>
+                        <select id="experienceFilter">
+                            <option value="all">Любой стаж</option>
+                            <option value="junior">До 5 лет</option>
+                            <option value="middle">5 - 10 лет</option>
+                            <option value="senior">Более 10 лет</option>
+                        </select>
+                    </div>
+                    
+                    <button id="clearSearch" class="clear-btn">Сбросить фильтры</button>
+                </div>
+            </div>
+            
+            <div class="popular-searches">
+                <span>Популярные процедуры:</span>
+                <button onclick="searchByProcedure('УЗИ')" class="procedure-link">УЗИ</button>
+                <button onclick="searchByProcedure('ЭКГ')" class="procedure-link">ЭКГ</button>
+                <button onclick="searchByProcedure('Кардиолог')" class="procedure-link">Кардиолог</button>
+                <button onclick="searchByProcedure('Невролог')" class="procedure-link">Невролог</button>
+                <button onclick="searchByProcedure('Терапевт')" class="procedure-link">Терапевт</button>
+            </div>
+            
+            <div id="resultsCount" class="results-count">Найдено врачей: 6</div>
+        </section>
+
+        <!-- Контейнер для врачей -->
+        <div id="doctorsContainer" class="doctors-grid">
+            <!-- Врачи будут загружены через JavaScript -->
+        </div>
+
+        <!-- Сообщение "ничего не найдено" (скрыто по умолчанию) -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <h3>По вашему запросу ничего не найдено</h3>
+            <p>Попробуйте изменить поисковый запрос или сбросить фильтры</p>
+        </div>
+
+        <!-- Форма записи на прием с отправкой на почту -->
+        <section id="appointmentForm" class="appointment-form">
+            <h2>Записаться на прием</h2>
+            
+            <!-- Уведомление об успешной отправке (скрыто по умолчанию) -->
+            <div id="successMessage" class="success-message" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h3>Заявка успешно отправлена!</h3>
+                <p>Мы свяжемся с вами в ближайшее время для подтверждения записи.</p>
+            </div>
+            
+            <!-- Форма отправки на email через FormSubmit -->
+            <form id="bookingForm" action="https://formsubmit.co/ВАША-ПОЧТА@EMAIL.COM" method="POST" target="_blank">
+                <!-- Важно: замените ВАША-ПОЧТА@EMAIL.COM на свой реальный email -->
+                
+                <!-- Скрытые поля для настройки FormSubmit -->
+                <input type="hidden" name="_subject" value="Новая запись на прием в клинику">
+                <input type="hidden" name="_template" value="box">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="https://ваш-сайт.ru/doctors.html#success">
+                <input type="hidden" name="_autoresponse" value="Спасибо за запись на прием! Мы свяжемся с вами для подтверждения.">
+                
+                <!-- Поля формы -->
+                <div class="form-group">
+                    <label for="name">Ваше имя:</label>
+                    <input type="text" id="name" name="Имя" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="Телефон" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email для подтверждения:</label>
+                    <input type="email" id="email" name="Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="doctorSelect">Выберите врача:</label>
+                    <select id="doctorSelect" name="Врач">
+                        <option value="Иванов И.И. - Терапевт">Иванов И.И. - Терапевт</option>
+                        <option value="Петрова Е.С. - Кардиолог">Петрова Е.С. - Кардиолог</option>
+                        <option value="Сидоров А.П. - Невролог">Сидоров А.П. - Невролог</option>
+                        <option value="Соколова А.В. - Гинеколог">Соколова А.В. - Гинеколог</option>
+                        <option value="Козлов Д.Н. - Хирург">Козлов Д.Н. - Хирург</option>
+                        <option value="Михайлова Т.И. - Дерматолог">Михайлова Т.И. - Дерматолог</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Желаемая дата:</label>
+                    <input type="date" id="date" name="Дата" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Желаемое время:</label>
+                    <select id="time" name="Время">
+                        <option>09:00</option>
+                        <option>10:00</option>
+                        <option>11:00</option>
+                        <option>12:00</option>
+                        <option>13:00</option>
+                        <option>14:00</option>
+                        <option>15:00</option>
+                        <option>16:00</option>
+                        <option>17:00</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comment">Дополнительные пожелания:</label>
+                    <textarea id="comment" name="Комментарий" rows="3" placeholder="Укажите дополнительные пожелания..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Отправить заявку</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 МедЦентр. Все права защищены.</p>
+    </footer>
+
+    <script src="search.js"></script>
+    <script>
+        // Обработка успешной отправки формы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверяем, есть ли в URL якорь #success (возврат после отправки)
+            if (window.location.hash === '#success') {
+                showSuccessMessage();
+                // Убираем якорь из URL
+                history.replaceState(null, null, window.location.pathname);
+            }
+            
+            // Перехват отправки формы для локального тестирования
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    // Для тестирования без реальной отправки (раскомментируйте для проверки)
+                    // e.preventDefault();
+                    // showSuccessMessage();
+                    
+                    // Для реальной отправки оставляем как есть - форма отправится на FormSubmit
+                    
+                    // Сохраняем данные в localStorage для демонстрации
+                    saveAppointmentToLocal();
+                });
+            }
+            
+            // Устанавливаем минимальную дату (сегодня)
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+        });
+        
+        function showSuccessMessage() {
+            const form = document.getElementById('bookingForm');
+            const successMsg = document.getElementById('successMessage');
+            
+            if (form && successMsg) {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+                
+                // Через 5 секунд возвращаем форму (для повторной записи)
+                setTimeout(function() {
+                    form.reset();
+                    form.style.display = 'block';
+                    successMsg.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        function saveAppointmentToLocal() {
+            // Сохраняем данные в localStorage для истории (для авторизованных пользователей)
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (isLoggedIn) {
+                const appointment = {
+                    id: Date.now(),
+                    doctor: document.getElementById('doctorSelect')?.value || 'Не указан',
+                    date: document.getElementById('date')?.value || 'Не указана',
+                    time: document.getElementById('time')?.value || 'Не указано',
+                    status: 'Предстоит'
+                };
+                
+                let appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+                appointments.push(appointment);
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+            }
+        }
+    </script>
+</body>
+</html>
